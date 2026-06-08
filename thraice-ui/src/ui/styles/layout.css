@@ -1,0 +1,29 @@
+/* Layout utilities */
+
+.stack {
+  display: grid;
+  gap: var(--s4);
+}
+
+.stack-sm {
+  display: grid;
+  gap: var(--s2);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+
+.section {
+  margin-top: var(--s4);
+}
+

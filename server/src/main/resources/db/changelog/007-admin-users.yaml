@@ -1,0 +1,73 @@
+databaseChangeLog:
+  - changeSet:
+      id: 007-admin-users
+      author: thraice
+      changes:
+        - createTable:
+            tableName: admin_users
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: username
+                  type: varchar(120)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: password_hash
+                  type: varchar(512)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: display_name
+                  type: varchar(180)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: varchar(32)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamptz
+                  defaultValueComputed: now()
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamptz
+                  defaultValueComputed: now()
+                  constraints:
+                    nullable: false
+
+        - addUniqueConstraint:
+            tableName: admin_users
+            columnNames: username
+            constraintName: uq_admin_users_username
+
+        - createIndex:
+            tableName: admin_users
+            indexName: ix_admin_users_status
+            columns:
+              - column:
+                  name: status
+
+        - sql:
+            splitStatements: false
+            sql: |
+              INSERT INTO admin_users (id, username, password_hash, display_name, status, created_at, updated_at)
+              VALUES (
+                '00000000-0000-0000-0000-000000000010',
+                'admin',
+                'pbkdf2$120000$QUhO03bYik6UP6MG2lcKlw$ugEoj-OhVdj8leY1py2hnuNgTkd0AjE5oXzax4zRess',
+                'Administrator',
+                'ACTIVE',
+                now(),
+                now()
+              ) ON CONFLICT ON CONSTRAINT uq_admin_users_username DO NOTHING;
+

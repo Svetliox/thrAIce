@@ -1,0 +1,61 @@
+spring:
+  application:
+    name: mvp
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/thraice}
+    username: ${DB_USERNAME:thraice}
+    password: ${DB_PASSWORD:thraice}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui
+
+logging:
+  level:
+    org.hibernate.SQL: ${HIBERNATE_SQL_LOG_LEVEL:WARN}
+
+thraice:
+  auth:
+    admin:
+      token:
+        issuer: ${THRAICE_ADMIN_TOKEN_ISSUER:thraice}
+        hmac-secret: ${THRAICE_ADMIN_TOKEN_HMAC_SECRET:}
+        ttl: ${THRAICE_ADMIN_TOKEN_TTL:PT12H}
+    jwt:
+      # JWT configuration for agent workload authentication (RFC 7519 compliant)
+      # Mandatory for /api/v1/gateway/** endpoints
+      # Tokens include: iss, sub, aud, iat, exp, project_id, agent_id, agent_name, roles[]
+      hmac-secret: ${THRAICE_JWT_HMAC_SECRET:}
+      issuer: ${JWT_ISSUER:thrAIce}
+      audience: ${JWT_AUDIENCE:thrAIce-gateway}
+  encryption:
+    # AES-256 encryption key for tool credentials (32 bytes, base64 encoded)
+    # Generate with: openssl rand -base64 32
+    # PowerShell: $bytes = New-Object byte[] 32; (New-Object Security.Cryptography.RNGCryptoServiceProvider).GetBytes($bytes); [Convert]::ToBase64String($bytes)
+    key: ${ENCRYPTION_KEY:CHANGE_ME_IN_PRODUCTION_32_BYTES}
+
+

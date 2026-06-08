@@ -1,0 +1,226 @@
+/* ThrAIce admin console — additional component styles */
+
+/* Generic card grid used on dashboards/settings */
+.Grid {
+  display: grid;
+  gap: var(--s4);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+/* KPI cards */
+.StatGrid {
+  display: grid;
+  gap: var(--s3);
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.StatCardLink {
+  display: block;
+}
+
+.StatCard {
+  padding: var(--s4);
+  border: 1px solid var(--border);
+  border-radius: var(--r3);
+  background: rgba(17, 27, 45, 0.35);
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.StatCardLink:hover .StatCard {
+  border-color: rgba(124, 92, 255, 0.35);
+  background: rgba(124, 92, 255, 0.06);
+}
+
+.StatCard__label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.StatCard__value {
+  margin-top: 8px;
+  font-size: 28px;
+  font-weight: 720;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.StatCard__hint {
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+/* Project dashboard cards */
+.ProjectGrid {
+  display: grid;
+  gap: var(--s3);
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.ProjectCard {
+  text-align: left;
+  display: grid;
+  gap: 8px;
+  padding: var(--s4);
+  border: 1px solid var(--border);
+  border-radius: var(--r3);
+  background: rgba(17, 27, 45, 0.35);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, transform 120ms ease;
+}
+
+.ProjectCard:hover {
+  border-color: rgba(124, 92, 255, 0.4);
+  background: rgba(124, 92, 255, 0.07);
+}
+
+.ProjectCard:active {
+  transform: translateY(1px);
+}
+
+.ProjectCard__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ProjectCard__name {
+  font-size: 16px;
+  font-weight: 680;
+}
+
+.ProjectCard__desc {
+  font-size: 12.5px;
+  min-height: 18px;
+}
+
+.ProjectCard__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Project switcher in top bar */
+.ProjectSwitcher {
+  position: relative;
+  margin-left: 10px;
+}
+
+.ProjectSwitcher__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(17, 27, 45, 0.55);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.ProjectSwitcher__trigger:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.ProjectSwitcher__kicker {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.ProjectSwitcher__name {
+  font-weight: 650;
+}
+
+.ProjectSwitcher__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+}
+
+.ProjectSwitcher__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 31;
+  width: min(320px, 80vw);
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(15, 22, 36, 0.98);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  display: grid;
+  gap: 4px;
+}
+
+.ProjectSwitcher__menuTitle {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  padding: 4px 8px;
+}
+
+.ProjectSwitcher__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.ProjectSwitcher__item:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.ProjectSwitcher__item--active {
+  background: rgba(124, 92, 255, 0.12);
+  border-color: rgba(124, 92, 255, 0.22);
+}
+
+.ProjectSwitcher__item--exit {
+  margin-top: 4px;
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 8px 8px;
+  color: var(--muted);
+}
+
+/* Forms / misc */
+.CheckRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.CheckRow input {
+  width: auto;
+}
+
+.Divider {
+  height: 1px;
+  background: var(--border);
+  margin: 4px 0;
+}
+
+.WarnNote {
+  display: block;
+  font-size: 12px;
+  color: rgba(255, 224, 165, 0.95);
+  background: rgba(255, 176, 32, 0.08);
+  border: 1px solid rgba(255, 176, 32, 0.28);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+

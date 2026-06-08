@@ -1,0 +1,22 @@
+:root {
+  /* 8pt spacing scale */
+  --s0: 0px;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s7: 32px;
+  --s8: 40px;
+  --s9: 48px;
+
+  /* Radii */
+  --r1: 10px;
+  --r2: 12px;
+  --r3: 14px;
+
+  /* Elevation */
+  --shadow-1: 0 1px 0 rgba(0, 0, 0, 0.35), 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+

@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 013-admin-subtypes
+      author: thraice
+      changes:
+        - addColumn:
+            tableName: admin_users
+            columns:
+              - column:
+                  name: admin_type
+                  type: varchar(32)
+                  defaultValue: GLOBAL_ADMIN
+              - column:
+                  name: allowed_project_ids_csv
+                  type: varchar(4000)
+
+        - addNotNullConstraint:
+            tableName: admin_users
+            columnName: admin_type
+            columnDataType: varchar(32)
+
+        - sql:
+            sql: "update admin_users set admin_type = 'GLOBAL_ADMIN' where admin_type is null"
+

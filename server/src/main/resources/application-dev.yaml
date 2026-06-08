@@ -1,0 +1,13 @@
+spring:
+  liquibase:
+    # Enable dev-only seed data (changeSets with context: dev)
+    contexts: dev
+
+thraice:
+  auth:
+    admin:
+      token:
+        issuer: thraice-dev
+        hmac-secret: dev-only-admin-hmac-secret-change-me
+        ttl: PT12H
+

@@ -1,0 +1,18 @@
+databaseChangeLog:
+  - changeSet:
+      id: 008-policy-conditions
+      author: thraice
+      changes:
+        - addColumn:
+            tableName: agent_tool_policies
+            columns:
+              - column:
+                  name: condition_expression
+                  type: varchar(512)
+        - addColumn:
+            tableName: role_tool_policies
+            columns:
+              - column:
+                  name: condition_expression
+                  type: varchar(512)
+

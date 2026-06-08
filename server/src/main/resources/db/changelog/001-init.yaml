@@ -1,0 +1,117 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-init
+      author: thraice
+      changes:
+        - createTable:
+            tableName: agents
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: varchar(120)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: text
+              - column:
+                  name: status
+                  type: varchar(32)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamptz
+                  defaultValueComputed: now()
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamptz
+                  defaultValueComputed: now()
+                  constraints:
+                    nullable: false
+
+        - addUniqueConstraint:
+            tableName: agents
+            columnNames: name
+            constraintName: uq_agents_name
+
+        - createIndex:
+            tableName: agents
+            indexName: ix_agents_status
+            columns:
+              - column:
+                  name: status
+
+        - createTable:
+            tableName: tools
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: varchar(120)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: text
+              - column:
+                  name: type
+                  type: varchar(32)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: base_url
+                  type: varchar(512)
+              - column:
+                  name: invoke_path_template
+                  type: varchar(512)
+              - column:
+                  name: status
+                  type: varchar(32)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamptz
+                  defaultValueComputed: now()
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamptz
+                  defaultValueComputed: now()
+                  constraints:
+                    nullable: false
+
+        - addUniqueConstraint:
+            tableName: tools
+            columnNames: name
+            constraintName: uq_tools_name
+
+        - createIndex:
+            tableName: tools
+            indexName: ix_tools_status
+            columns:
+              - column:
+                  name: status
+
+        - createIndex:
+            tableName: tools
+            indexName: ix_tools_type
+            columns:
+              - column:
+                  name: type
+

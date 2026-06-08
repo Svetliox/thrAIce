@@ -1,0 +1,13 @@
+package com.thrAIce.mvp.audit.domain;
+
+public enum AuditEventType {
+	AUTHENTICATION,
+	AUTHORIZATION,
+	EXECUTION_START,
+	EXECUTION_SUCCESS,
+	EXECUTION_FAILURE,
+	TOOL_CALL,
+	TOOL_TIMEOUT,
+	SYSTEM_ERROR
+}
+

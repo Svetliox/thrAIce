@@ -1,0 +1,293 @@
+databaseChangeLog:
+  - changeSet:
+      id: 010-create-projects
+      author: thraice
+      changes:
+        - createTable:
+            tableName: projects
+            columns:
+              - column:
+                  name: project_id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: varchar(128)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: varchar(1024)
+              - column:
+                  name: status
+                  type: varchar(32)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamptz
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamptz
+                  constraints:
+                    nullable: false
+        - addUniqueConstraint:
+            tableName: projects
+            columnNames: name
+            constraintName: uq_projects_name
+
+  - changeSet:
+      id: 011-seed-default-project
+      author: thraice
+      preConditions:
+        - onFail: MARK_RAN
+        - sqlCheck:
+            expectedResult: "0"
+            sql: "select count(1) from projects where project_id = '00000000-0000-0000-0000-000000000001'"
+      changes:
+        - insert:
+            tableName: projects
+            columns:
+              - column:
+                  name: project_id
+                  value: "00000000-0000-0000-0000-000000000001"
+              - column:
+                  name: name
+                  value: "default"
+              - column:
+                  name: description
+                  value: "Legacy default project migrated from pre-project schema"
+              - column:
+                  name: status
+                  value: "ACTIVE"
+              - column:
+                  name: created_at
+                  valueComputed: CURRENT_TIMESTAMP
+              - column:
+                  name: updated_at
+                  valueComputed: CURRENT_TIMESTAMP
+
+  - changeSet:
+      id: 012-project-scope-core-tables
+      author: thraice
+      validCheckSum: ANY
+      changes:
+        - addColumn:
+            tableName: agents
+            columns:
+              - column:
+                  name: project_id
+                  type: uuid
+        - sql:
+            sql: "update agents set project_id = '00000000-0000-0000-0000-000000000001' where project_id is null"
+        - addNotNullConstraint:
+            tableName: agents
+            columnName: project_id
+            columnDataType: uuid
+        - addForeignKeyConstraint:
+            baseTableName: agents
+            baseColumnNames: project_id
+            referencedTableName: projects
+            referencedColumnNames: project_id
+            constraintName: fk_agents_project
+            onDelete: RESTRICT
+        - sql:
+            dbms: postgresql
+            sql: "ALTER TABLE public.agents DROP CONSTRAINT IF EXISTS uq_agents_name"
+        - addUniqueConstraint:
+            tableName: agents
+            columnNames: project_id, name
+            constraintName: uq_agents_project_name
+
+        - addColumn:
+            tableName: tools
+            columns:
+              - column:
+                  name: project_id
+                  type: uuid
+        - sql:
+            sql: "update tools set project_id = '00000000-0000-0000-0000-000000000001' where project_id is null"
+        - addNotNullConstraint:
+            tableName: tools
+            columnName: project_id
+            columnDataType: uuid
+        - addForeignKeyConstraint:
+            baseTableName: tools
+            baseColumnNames: project_id
+            referencedTableName: projects
+            referencedColumnNames: project_id
+            constraintName: fk_tools_project
+            onDelete: RESTRICT
+        - sql:
+            dbms: postgresql
+            sql: "ALTER TABLE public.tools DROP CONSTRAINT IF EXISTS uq_tools_name"
+        - addUniqueConstraint:
+            tableName: tools
+            columnNames: project_id, name
+            constraintName: uq_tools_project_name
+
+        - addColumn:
+            tableName: roles
+            columns:
+              - column:
+                  name: project_id
+                  type: uuid
+        - sql:
+            sql: "update roles set project_id = '00000000-0000-0000-0000-000000000001' where project_id is null"
+        - addNotNullConstraint:
+            tableName: roles
+            columnName: project_id
+            columnDataType: uuid
+        - addForeignKeyConstraint:
+            baseTableName: roles
+            baseColumnNames: project_id
+            referencedTableName: projects
+            referencedColumnNames: project_id
+            constraintName: fk_roles_project
+            onDelete: RESTRICT
+        - sql:
+            dbms: postgresql
+            sql: "ALTER TABLE public.roles DROP CONSTRAINT IF EXISTS uq_roles_name"
+        - addUniqueConstraint:
+            tableName: roles
+            columnNames: project_id, name
+            constraintName: uq_roles_project_name
+
+        - addColumn:
+            tableName: agent_roles
+            columns:
+              - column:
+                  name: project_id
+                  type: uuid
+        - sql:
+            sql: "update agent_roles set project_id = '00000000-0000-0000-0000-000000000001' where project_id is null"
+        - addNotNullConstraint:
+            tableName: agent_roles
+            columnName: project_id
+            columnDataType: uuid
+        - addForeignKeyConstraint:
+            baseTableName: agent_roles
+            baseColumnNames: project_id
+            referencedTableName: projects
+            referencedColumnNames: project_id
+            constraintName: fk_agent_roles_project
+            onDelete: RESTRICT
+
+        - addColumn:
+            tableName: agent_tool_policies
+            columns:
+              - column:
+                  name: project_id
+                  type: uuid
+        - sql:
+            sql: "update agent_tool_policies set project_id = '00000000-0000-0000-0000-000000000001' where project_id is null"
+        - addNotNullConstraint:
+            tableName: agent_tool_policies
+            columnName: project_id
+            columnDataType: uuid
+        - addForeignKeyConstraint:
+            baseTableName: agent_tool_policies
+            baseColumnNames: project_id
+            referencedTableName: projects
+            referencedColumnNames: project_id
+            constraintName: fk_agent_tool_policies_project
+            onDelete: RESTRICT
+        - sql:
+            dbms: postgresql
+            sql: "ALTER TABLE public.agent_tool_policies DROP CONSTRAINT IF EXISTS uq_agent_tool_policy_agent_tool"
+        - addUniqueConstraint:
+            tableName: agent_tool_policies
+            columnNames: project_id, agent_id, tool_id
+            constraintName: uq_agent_tool_policy_project_agent_tool
+
+        - addColumn:
+            tableName: role_tool_policies
+            columns:
+              - column:
+                  name: project_id
+                  type: uuid
+        - sql:
+            sql: "update role_tool_policies set project_id = '00000000-0000-0000-0000-000000000001' where project_id is null"
+        - addNotNullConstraint:
+            tableName: role_tool_policies
+            columnName: project_id
+            columnDataType: uuid
+        - addForeignKeyConstraint:
+            baseTableName: role_tool_policies
+            baseColumnNames: project_id
+            referencedTableName: projects
+            referencedColumnNames: project_id
+            constraintName: fk_role_tool_policies_project
+            onDelete: RESTRICT
+        - sql:
+            dbms: postgresql
+            sql: "ALTER TABLE public.role_tool_policies DROP CONSTRAINT IF EXISTS uq_role_tool_policy_role_tool"
+        - addUniqueConstraint:
+            tableName: role_tool_policies
+            columnNames: project_id, role_id, tool_id
+            constraintName: uq_role_tool_policy_project_role_tool
+
+  - changeSet:
+      id: 013-audit-project-actor-model
+      author: thraice
+      changes:
+        - addColumn:
+            tableName: audit_events
+            columns:
+              - column:
+                  name: project_id
+                  type: uuid
+              - column:
+                  name: actor_type
+                  type: varchar(32)
+              - column:
+                  name: actor_id
+                  type: uuid
+        - sql:
+            sql: |
+              update audit_events
+              set project_id = coalesce(organization_id, '00000000-0000-0000-0000-000000000001'::uuid),
+                  actor_type = 'AGENT',
+                  actor_id = agent_id
+              where project_id is null or actor_type is null or actor_id is null;
+        - addNotNullConstraint:
+            tableName: audit_events
+            columnName: project_id
+            columnDataType: uuid
+        - addNotNullConstraint:
+            tableName: audit_events
+            columnName: actor_type
+            columnDataType: varchar(32)
+        - addNotNullConstraint:
+            tableName: audit_events
+            columnName: actor_id
+            columnDataType: uuid
+        - addForeignKeyConstraint:
+            baseTableName: audit_events
+            baseColumnNames: project_id
+            referencedTableName: projects
+            referencedColumnNames: project_id
+            constraintName: fk_audit_events_project
+            onDelete: RESTRICT
+        - sql:
+            dbms: postgresql
+            sql: "DROP INDEX IF EXISTS public.ix_audit_events_agent_ts"
+        - createIndex:
+            tableName: audit_events
+            indexName: ix_audit_events_actor_ts
+            columns:
+              - column:
+                  name: actor_id
+              - column:
+                  name: ts
+        - dropColumn:
+            tableName: audit_events
+            columnName: organization_id
+        - dropColumn:
+            tableName: audit_events
+            columnName: agent_id
+

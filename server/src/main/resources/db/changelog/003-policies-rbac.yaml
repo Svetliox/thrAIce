@@ -1,0 +1,236 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-policies-rbac
+      author: thraice
+      changes:
+        - createTable:
+            tableName: roles
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: varchar(120)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: text
+              - column:
+                  name: status
+                  type: varchar(32)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamptz
+                  defaultValueComputed: now()
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamptz
+                  defaultValueComputed: now()
+                  constraints:
+                    nullable: false
+
+        - addUniqueConstraint:
+            tableName: roles
+            columnNames: name
+            constraintName: uq_roles_name
+
+        - createIndex:
+            tableName: roles
+            indexName: ix_roles_status
+            columns:
+              - column:
+                  name: status
+
+        - createTable:
+            tableName: agent_roles
+            columns:
+              - column:
+                  name: agent_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: role_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: assigned_at
+                  type: timestamptz
+                  defaultValueComputed: now()
+                  constraints:
+                    nullable: false
+
+        - addPrimaryKey:
+            tableName: agent_roles
+            columnNames: agent_id, role_id
+            constraintName: pk_agent_roles
+
+        - addForeignKeyConstraint:
+            baseTableName: agent_roles
+            baseColumnNames: agent_id
+            referencedTableName: agents
+            referencedColumnNames: id
+            constraintName: fk_agent_roles_agent
+            onDelete: RESTRICT
+
+        - addForeignKeyConstraint:
+            baseTableName: agent_roles
+            baseColumnNames: role_id
+            referencedTableName: roles
+            referencedColumnNames: id
+            constraintName: fk_agent_roles_role
+            onDelete: RESTRICT
+
+        - createIndex:
+            tableName: agent_roles
+            indexName: ix_agent_roles_role_id
+            columns:
+              - column:
+                  name: role_id
+
+        - createTable:
+            tableName: agent_tool_policies
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: agent_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: tool_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: effect
+                  type: varchar(16)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamptz
+                  defaultValueComputed: now()
+                  constraints:
+                    nullable: false
+
+        - addUniqueConstraint:
+            tableName: agent_tool_policies
+            columnNames: agent_id, tool_id
+            constraintName: uq_agent_tool_policy_agent_tool
+
+        - addForeignKeyConstraint:
+            baseTableName: agent_tool_policies
+            baseColumnNames: agent_id
+            referencedTableName: agents
+            referencedColumnNames: id
+            constraintName: fk_agent_tool_policy_agent
+            onDelete: RESTRICT
+
+        - addForeignKeyConstraint:
+            baseTableName: agent_tool_policies
+            baseColumnNames: tool_id
+            referencedTableName: tools
+            referencedColumnNames: id
+            constraintName: fk_agent_tool_policy_tool
+            onDelete: RESTRICT
+
+        - createIndex:
+            tableName: agent_tool_policies
+            indexName: ix_agent_tool_policy_agent_tool
+            columns:
+              - column:
+                  name: agent_id
+              - column:
+                  name: tool_id
+
+        - createIndex:
+            tableName: agent_tool_policies
+            indexName: ix_agent_tool_policy_tool
+            columns:
+              - column:
+                  name: tool_id
+
+        - createTable:
+            tableName: role_tool_policies
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: role_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: tool_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: effect
+                  type: varchar(16)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamptz
+                  defaultValueComputed: now()
+                  constraints:
+                    nullable: false
+
+        - addUniqueConstraint:
+            tableName: role_tool_policies
+            columnNames: role_id, tool_id
+            constraintName: uq_role_tool_policy_role_tool
+
+        - addForeignKeyConstraint:
+            baseTableName: role_tool_policies
+            baseColumnNames: role_id
+            referencedTableName: roles
+            referencedColumnNames: id
+            constraintName: fk_role_tool_policy_role
+            onDelete: RESTRICT
+
+        - addForeignKeyConstraint:
+            baseTableName: role_tool_policies
+            baseColumnNames: tool_id
+            referencedTableName: tools
+            referencedColumnNames: id
+            constraintName: fk_role_tool_policy_tool
+            onDelete: RESTRICT
+
+        - createIndex:
+            tableName: role_tool_policies
+            indexName: ix_role_tool_policy_role_tool
+            columns:
+              - column:
+                  name: role_id
+              - column:
+                  name: tool_id
+
+        - createIndex:
+            tableName: role_tool_policies
+            indexName: ix_role_tool_policy_tool
+            columns:
+              - column:
+                  name: tool_id
+

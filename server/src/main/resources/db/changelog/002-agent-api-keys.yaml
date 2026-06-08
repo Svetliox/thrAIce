@@ -1,0 +1,31 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-agent-api-keys
+      author: thraice
+      changes:
+        - addColumn:
+            tableName: agents
+            columns:
+              - column:
+                  name: api_key_id
+                  type: varchar(64)
+              - column:
+                  name: api_key_hash
+                  type: varchar(255)
+              - column:
+                  name: api_key_last_rotated_at
+                  type: timestamptz
+
+        # PostgreSQL UNIQUE constraints allow multiple NULL values; this is safe for existing rows.
+        - addUniqueConstraint:
+            tableName: agents
+            columnNames: api_key_id
+            constraintName: uq_agents_api_key_id
+
+        - createIndex:
+            tableName: agents
+            indexName: ix_agents_api_key_id
+            columns:
+              - column:
+                  name: api_key_id
+

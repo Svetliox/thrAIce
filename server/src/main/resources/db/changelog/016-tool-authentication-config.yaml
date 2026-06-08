@@ -1,0 +1,30 @@
+databaseChangeLog:
+  - changeSet:
+      id: 016-tool-authentication-config
+      author: feature
+      comment: "Add authentication configuration for tools (API key, Bearer, Basic, OAuth2)"
+      changes:
+        # Auth type enum
+        - addColumn:
+            tableName: tools
+            columns:
+              - column:
+                  name: auth_type
+                  type: VARCHAR(32)
+                  defaultValue: 'NONE'
+                  remarks: "Authentication type: NONE, API_KEY, BEARER, BASIC, OAUTH2"
+              - column:
+                  name: auth_config_encrypted
+                  type: TEXT
+                  remarks: "Encrypted JSON with auth credentials (AES-256)"
+
+        # Set default for existing rows
+        - sql:
+            sql: UPDATE tools SET auth_type = 'NONE' WHERE auth_type IS NULL;
+
+        # Make auth_type NOT NULL
+        - addNotNullConstraint:
+            tableName: tools
+            columnName: auth_type
+            columnDataType: VARCHAR(32)
+

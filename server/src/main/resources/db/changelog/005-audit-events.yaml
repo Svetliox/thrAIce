@@ -1,0 +1,102 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-audit-events
+      author: thraice
+      changes:
+        - createTable:
+            tableName: audit_events
+            columns:
+              - column:
+                  name: event_id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: ts
+                  type: timestamptz
+                  constraints:
+                    nullable: false
+              - column:
+                  name: event_type
+                  type: varchar(64)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: agent_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: tool_id
+                  type: uuid
+              - column:
+                  name: organization_id
+                  type: uuid
+              - column:
+                  name: request_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: decision
+                  type: varchar(16)
+              - column:
+                  name: reason_code
+                  type: varchar(64)
+              - column:
+                  name: latency_ms
+                  type: bigint
+              - column:
+                  name: http_status
+                  type: int
+              - column:
+                  name: metadata
+                  type: jsonb
+                  constraints:
+                    nullable: false
+
+        # Immutable/append-only enforcement is at the application layer for MVP.
+
+        - createIndex:
+            tableName: audit_events
+            indexName: ix_audit_events_agent_ts
+            columns:
+              - column:
+                  name: agent_id
+              - column:
+                  name: ts
+
+        - createIndex:
+            tableName: audit_events
+            indexName: ix_audit_events_tool_ts
+            columns:
+              - column:
+                  name: tool_id
+              - column:
+                  name: ts
+
+        - createIndex:
+            tableName: audit_events
+            indexName: ix_audit_events_request
+            columns:
+              - column:
+                  name: request_id
+
+        - createIndex:
+            tableName: audit_events
+            indexName: ix_audit_events_type_ts
+            columns:
+              - column:
+                  name: event_type
+              - column:
+                  name: ts
+
+        # Optional: timestamp-only scan optimization; safe to keep for later scale.
+        - sql:
+            dbms: postgresql
+            splitStatements: true
+            stripComments: true
+            sql: |
+              CREATE INDEX IF NOT EXISTS brin_audit_events_ts ON audit_events USING brin (ts);
+

@@ -1,0 +1,244 @@
+/* Shared component polish */
+
+.Card {
+  padding: var(--s4);
+  border-radius: var(--r3);
+  box-shadow: none;
+}
+
+.Table {
+  font-size: 12.5px;
+}
+
+.Table th {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.Table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.Table tbody tr[data-active='true'] {
+  background: rgba(124, 92, 255, 0.08);
+}
+
+/* Policy matrix */
+.Matrix {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.Matrix th,
+.Matrix td {
+  border-bottom: 1px solid var(--border);
+  padding: 8px;
+  vertical-align: middle;
+}
+
+.Matrix thead th {
+  position: sticky;
+  top: 0;
+  background: rgba(15, 22, 36, 0.92);
+  backdrop-filter: blur(10px);
+  z-index: 2;
+}
+
+.Matrix .Matrix__corner {
+  left: 0;
+  z-index: 3;
+}
+
+.Matrix .Matrix__rowHeader {
+  position: sticky;
+  left: 0;
+  background: rgba(15, 22, 36, 0.92);
+  backdrop-filter: blur(10px);
+  z-index: 1;
+}
+
+.Matrix__cellButton {
+  width: 100%;
+  height: 30px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(17, 27, 45, 0.4);
+  color: rgba(255, 255, 255, 0.82);
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, transform 120ms ease;
+}
+
+.Matrix__cellButton:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.Matrix__cellButton:active {
+  transform: translateY(1px);
+}
+
+.Matrix__cellButton--allow {
+  border-color: rgba(43, 213, 118, 0.35);
+  background: rgba(43, 213, 118, 0.08);
+  color: rgba(43, 213, 118, 0.95);
+}
+
+.Matrix__cellButton--deny {
+  border-color: rgba(255, 176, 32, 0.35);
+  background: rgba(255, 176, 32, 0.08);
+  color: rgba(255, 176, 32, 0.95);
+}
+
+/* Drawer trace threads */
+.TraceThread {
+  border: 1px solid var(--border);
+  border-radius: var(--r3);
+  background: rgba(17, 27, 45, 0.35);
+  overflow: hidden;
+}
+
+.TraceThread + .TraceThread {
+  margin-top: var(--s3);
+}
+
+.TraceThread__header {
+  padding: var(--s3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  cursor: pointer;
+}
+
+.TraceThread__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  flex-wrap: wrap;
+}
+
+.TraceThread__body {
+  border-top: 1px solid var(--border);
+  padding: var(--s3);
+}
+
+.Kbd {
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.25);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Policies: Keycloak-like split layout */
+.Split {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: var(--s4);
+}
+
+@media (max-width: 980px) {
+  .Split {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Simple view tabs */
+.ViewTabs {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(17, 27, 45, 0.45);
+  overflow: hidden;
+}
+
+.ViewTabs__tab {
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.78);
+  cursor: pointer;
+}
+
+.ViewTabs__tab:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.ViewTabs__tab--active {
+  background: rgba(124, 92, 255, 0.14);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Agent list */
+.AgentList {
+  display: grid;
+  gap: var(--s2);
+}
+
+.AgentList__item {
+  text-align: left;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+}
+
+.AgentList__item:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.AgentList__item--active {
+  background: rgba(124, 92, 255, 0.12);
+  border-color: rgba(124, 92, 255, 0.22);
+}
+
+/* Segmented control (INHERIT / ALLOW / DENY) */
+.Segmented {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(17, 27, 45, 0.4);
+  overflow: hidden;
+}
+
+.Segmented__item {
+  height: 34px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.74);
+  cursor: pointer;
+}
+
+.Segmented__item:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.Segmented__item:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.Segmented__item--active {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.Segmented__item--active.Segmented__item--allow {
+  background: rgba(43, 213, 118, 0.1);
+  color: rgba(43, 213, 118, 0.95);
+}
+
+.Segmented__item--active.Segmented__item--deny {
+  background: rgba(255, 176, 32, 0.1);
+  color: rgba(255, 176, 32, 0.95);
+}
+
+.Segmented__item--active.Segmented__item--inherit {
+  background: rgba(255, 255, 255, 0.04);
+}
+

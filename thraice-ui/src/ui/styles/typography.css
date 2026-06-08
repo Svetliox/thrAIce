@@ -1,0 +1,29 @@
+/* Typography utilities (control-plane: compact, readable, data-friendly) */
+
+.h1 {
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.h2 {
+  font-size: 13px;
+  line-height: 1.25;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+.h3 {
+  font-size: 14px;
+  line-height: 1.35;
+  letter-spacing: 0.1px;
+  margin: 0;
+}
+
+.small {
+  font-size: 12px;
+}
+

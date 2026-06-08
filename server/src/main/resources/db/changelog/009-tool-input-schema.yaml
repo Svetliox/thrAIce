@@ -1,0 +1,12 @@
+databaseChangeLog:
+  - changeSet:
+      id: 009-tool-input-schema
+      author: thraice
+      changes:
+        - addColumn:
+            tableName: tools
+            columns:
+              - column:
+                  name: input_schema_json
+                  type: text
+

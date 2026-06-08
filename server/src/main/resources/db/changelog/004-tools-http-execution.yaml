@@ -1,0 +1,34 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-tools-http-execution
+      author: thraice
+      changes:
+        - addColumn:
+            tableName: tools
+            columns:
+              - column:
+                  name: http_method
+                  type: varchar(16)
+                  defaultValue: POST
+              - column:
+                  name: timeout_ms
+                  type: int
+                  defaultValueNumeric: 5000
+
+        - addNotNullConstraint:
+            tableName: tools
+            columnName: http_method
+            columnDataType: varchar(16)
+
+        - addNotNullConstraint:
+            tableName: tools
+            columnName: timeout_ms
+            columnDataType: int
+
+        - sql:
+            dbms: postgresql
+            splitStatements: true
+            stripComments: true
+            sql: |
+              ALTER TABLE tools ADD CONSTRAINT ck_tools_timeout_ms CHECK (timeout_ms >= 100 AND timeout_ms <= 30000);
+              ALTER TABLE tools ADD CONSTRAINT ck_tools_http_method CHECK (upper(http_method) in ('GET','POST','PUT','PATCH','DELETE'));
